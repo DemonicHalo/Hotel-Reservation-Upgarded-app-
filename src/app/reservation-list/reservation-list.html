@@ -1,0 +1,119 @@
+<app-home></app-home>
+
+<div class="container mt-5">
+  <div class="card shadow-lg rounded-4 border-0">
+    <div class="card-body p-4">
+
+      <h3 class="text-center mb-4 fw-bold text-primary">Reservation List</h3>
+
+      <!-- Search and Filter Section -->
+      <div class="row mb-4 align-items-end">
+        <div class="col-md-4">
+          <label for="searchName" class="form-label">Search by Guest Name</label>
+          <input type="text" class="form-control" id="searchName" [(ngModel)]="searchName" (input)="onSearch()"
+            placeholder="Enter guest name">
+        </div>
+        <div class="col-md-4">
+          <label for="searchEmail" class="form-label">Search by Guest Email</label>
+          <input type="email" class="form-control" id="searchEmail" [(ngModel)]="searchEmail" (input)="onSearch()"
+            placeholder="Enter guest email">
+        </div>
+        <div class="col-md-4">
+          <label for="sortOptions" class="form-label">Sort Options</label>
+          <div class="d-flex flex-wrap gap-2">
+            <button class="btn btn-outline-primary flex-grow-1" (click)="togglePaymentSort()">
+              Sort by Payment:
+              <ng-container *ngIf="sortByPayment === 'asc'">Online First</ng-container>
+              <ng-container *ngIf="sortByPayment === 'desc'">Cash First</ng-container>
+              <ng-container *ngIf="sortByPayment === ''">None</ng-container>
+            </button>
+            <select class="form-select flex-grow-1" [(ngModel)]="sortByPackage" (change)="onPackageSortChange()">
+              <option value="">Sort by Package Type</option>
+              <option *ngFor="let package of packageOptions" [value]="package">{{ package | titlecase }}</option>
+            </select>
+            <button class="btn btn-outline-danger flex-grow-1" (click)="clearFiltersAndSort()">Clear Filters</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Table -->
+      <div class="table-responsive">
+        <table class="table table-hover align-middle text-center">
+          <thead class="table-primary">
+            <tr>
+              <th>Guest</th>
+              <th>Email</th>
+              <th>Package No.</th>
+              <th>Check-In</th>
+              <th>Check-Out</th>
+              <th>Payment</th>
+              <th>Room Type</th>
+              <th>Package</th>
+              <th>Special Requests</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let reservation of reservations">
+              <td class="fw-semibold">{{ reservation.guestName }}</td>
+              <td>{{ reservation.guestEmail }}</td>
+              <td>{{ reservation.packageNumber }}</td>
+              <td>{{ reservation.checkInDate | date:'shortDate' }}</td>
+              <td>{{ reservation.checkOutDate | date:'shortDate' }}</td>
+              <td>{{ reservation.paymentMethod | titlecase }}</td>
+              <td>{{ reservation.roomType.join(', ') | titlecase }}</td>
+              <td>{{ reservation.packageType | titlecase }}</td>
+              <td>{{ reservation.specialRequests || 'N/A' }}</td>
+              <td>
+                <div class="d-flex justify-content-center gap-2">
+                  <button class="btn btn-sm btn-outline-secondary rounded-pill px-3"
+                    [routerLink]="['/edit', reservation.id]">
+                    ✏️ Edit
+                  </button>
+                  <button class="btn btn-sm btn-outline-danger rounded-pill px-3"
+                    (click)="deleteReservation(reservation.id)">
+                    🗑️ Delete
+                  </button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- No Reservations Message -->
+      <ng-template [ngIf]="!reservations.length && totalItems === 0">
+        <div class="alert alert-info text-center mt-3 rounded-3 shadow-sm">
+          <h5 class="mb-0">No Reservations Available</h5>
+        </div>
+      </ng-template>
+
+      <!-- No Results for Filters Message -->
+      <ng-template [ngIf]="reservations.length === 0 && totalItems > 0">
+        <div class="alert alert-warning text-center mt-3 rounded-3 shadow-sm">
+          <h5 class="mb-0">No reservations match your current filters.</h5>
+        </div>
+      </ng-template>
+
+      <!-- Pagination Controls -->
+      <nav *ngIf="totalPages.length > 1" aria-label="Page navigation">
+        <ul class="pagination justify-content-center mt-4">
+          <li class="page-item" [class.disabled]="currentPage === 1">
+            <a class="page-link" (click)="onPageChange(currentPage - 1)" aria-label="Previous">
+              <span aria-hidden="true">&laquo;</span>
+            </a>
+          </li>
+          <li class="page-item" *ngFor="let page of totalPages" [class.active]="page === currentPage">
+            <a class="page-link" (click)="onPageChange(page)">{{ page }}</a>
+          </li>
+          <li class="page-item" [class.disabled]="currentPage === totalPages.length">
+            <a class="page-link" (click)="onPageChange(currentPage + 1)" aria-label="Next">
+              <span aria-hidden="true">&raquo;</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+    </div>
+  </div>
+</div>

@@ -1,0 +1,4 @@
+
+ng serve -0
+
+json-server --watch db.json

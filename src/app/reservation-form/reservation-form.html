@@ -1,0 +1,127 @@
+<app-home></app-home>
+
+<div class="container mt-5">
+  <div class="card shadow-lg rounded-4 border-0">
+    <div class="card-body p-4">
+      <h3 class="text-center mb-4 fw-bold text-primary">{{ formTitle }}</h3>
+
+      <form [formGroup]="reservationForm" (ngSubmit)="onSubmit()">
+
+        <!-- Row 1 -->
+        <div class="row g-4 mb-4">
+          <div class="col-md-6">
+            <label class="form-label fw-semibold" for="checkInDate">Check-In Date</label>
+            <input class="form-control" id="checkInDate" type="date" formControlName="checkInDate">
+            <div class="form-text text-danger"
+              *ngIf="reservationForm.get('checkInDate')?.invalid && reservationForm.get('checkInDate')?.touched">
+              Check-In Date required
+            </div>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-semibold" for="checkOutDate">Check-Out Date</label>
+            <input class="form-control" id="checkOutDate" type="date" formControlName="checkOutDate">
+            <div class="form-text text-danger"
+              *ngIf="reservationForm.get('checkOutDate')?.invalid && reservationForm.get('checkOutDate')?.touched">
+              Check-Out Date required
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 2 -->
+        <div class="row g-4 mb-4">
+          <div class="col-md-6">
+            <label class="form-label fw-semibold" for="guestName">Guest Name</label>
+            <input class="form-control" id="guestName" type="text" formControlName="guestName">
+            <div class="form-text text-danger"
+              *ngIf="reservationForm.get('guestName')?.invalid && reservationForm.get('guestName')?.touched">
+              Guest Name required
+            </div>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-semibold" for="guestEmail">Guest Email</label>
+            <input class="form-control" id="guestEmail" type="email" formControlName="guestEmail">
+            <div class="form-text text-danger"
+              *ngIf="reservationForm.get('guestEmail')?.invalid && reservationForm.get('guestEmail')?.touched">
+              Guest Email required
+            </div>
+          </div>
+        </div>
+
+        <!-- Package Number Centered -->
+        <div class="row mb-4 justify-content-center">
+          <div class="col-md-4">
+            <label class="form-label fw-semibold" for="packageNumber">Package Number</label>
+            <input class="form-control text-center" id="packageNumber" type="number" formControlName="packageNumber">
+            <div class="form-text text-danger text-center"
+              *ngIf="reservationForm.get('packageNumber')?.invalid && reservationForm.get('packageNumber')?.touched">
+              Package Number required
+            </div>
+          </div>
+        </div>
+
+        <!-- Payment Method -->
+        <div class="mb-4">
+          <label class="form-label fw-semibold d-block mb-2">Payment Method</label>
+          <div class="d-flex flex-wrap gap-3">
+            <div class="form-check" *ngFor="let method of paymentMethodOptions">
+              <input class="form-check-input" type="radio" [id]="'paymentMethod-' + method" [value]="method"
+                formControlName="paymentMethod">
+              <label class="form-check-label" [for]="'paymentMethod-' + method">
+                {{ method | titlecase }} Payment
+              </label>
+            </div>
+          </div>
+          <div class="form-text text-danger"
+            *ngIf="reservationForm.get('paymentMethod')?.invalid && reservationForm.get('paymentMethod')?.touched">
+            Payment Method required
+          </div>
+        </div>
+
+        <!-- Room Type (Checkboxes) -->
+        <div class="mb-4">
+          <label class="form-label fw-semibold d-block mb-2">Room Type</label>
+          <div class="d-flex flex-wrap gap-3">
+            <div class="form-check" *ngFor="let type of roomTypeOptions">
+              <input class="form-check-input" type="checkbox" [id]="'roomType-' + type" [value]="type"
+                (change)="onRoomTypeChange($event)">
+              <label class="form-check-label" [for]="'roomType-' + type">
+                {{ type | titlecase }} Room
+              </label>
+            </div>
+          </div>
+          <div class="form-text text-danger"
+            *ngIf="reservationForm.get('roomType')?.invalid && reservationForm.get('roomType')?.touched">
+            At least one Room Type required
+          </div>
+        </div>
+
+        <!-- Package Type -->
+        <div class="mb-4">
+          <label class="form-label fw-semibold" for="packageType">Package Type</label>
+          <select class="form-select" id="packageType" formControlName="packageType">
+            <option *ngFor="let package of packageOptions" [value]="package">{{ package | titlecase }}</option>
+          </select>
+          <div class="form-text text-danger"
+            *ngIf="reservationForm.get('packageType')?.invalid && reservationForm.get('packageType')?.touched">
+            Package Type required
+          </div>
+        </div>
+
+        <!-- Special Requests Textarea -->
+        <div class="mb-4">
+          <label class="form-label fw-semibold" for="specialRequests">Special Requests</label>
+          <textarea class="form-control" id="specialRequests" formControlName="specialRequests" rows="3"
+            placeholder="Any special requests or notes?"></textarea>
+        </div>
+
+        <!-- Button Centered -->
+        <div class="text-center mt-4">
+          <button class="btn btn-primary px-5 py-2 rounded-pill shadow-sm" type="submit"
+            [disabled]="reservationForm.invalid">
+            Submit
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

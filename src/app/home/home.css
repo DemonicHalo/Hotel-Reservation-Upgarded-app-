@@ -1,0 +1,57 @@
+/* Remove previous .text-center padding as it's now part of the header */
+.text-center.my-5 {
+  padding-top: 0; /* Remove top padding from the main content area */
+  padding-bottom: 0; /* Remove bottom padding from the main content area */
+}
+
+/* Adjust h2 for the new welcome message */
+.h2 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #212529;
+  margin-bottom: 1.5rem !important; /* Less space below heading in the main content */
+}
+
+/* Styles for the new header */
+header {
+  background-color: #007bff; /* Primary color from your styles.css */
+  color: #fff;
+  padding: 1rem 0; /* Adjust padding as needed */
+}
+
+header .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+header h1 {
+  font-size: 1.75rem; /* Adjust heading size for the header */
+  margin-bottom: 0;
+}
+
+header .btn-light {
+  background-color: #fff;
+  color: #007bff;
+  border-color: #fff;
+  transition: all 0.2s ease-in-out;
+}
+
+header .btn-light:hover {
+  background-color: #e2e6ea;
+  color: #0056b3;
+  border-color: #e2e6ea;
+  transform: translateY(-1px);
+}
+
+/* Keep general button styles for other parts of the app if needed */
+.btn {
+  padding: 0.8rem 2rem;
+  font-size: 1.1rem;
+  border-radius: 0.5rem;
+}
+
+.mx-2 {
+  margin-left: 1rem !important;
+  margin-right: 1rem !important;
+}

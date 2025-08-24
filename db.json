@@ -1,0 +1,128 @@
+{
+  "reservations": [
+    {
+      "checkInDate": "2023-10-20",
+      "checkOutDate": "2023-10-25",
+      "guestName": "Ram Shrestha",
+      "guestEmail": "ram@yahoo.com",
+      "packageNumber": 101,
+      "paymentMethod": "online",
+      "roomType": [
+        "solo"
+      ],
+      "packageType": "business",
+      "specialRequests": "hot water Swiming pool",
+      "id": "1"
+    },
+    {
+      "checkInDate": "2023-11-01",
+      "checkOutDate": "2023-11-07",
+      "guestName": "Shyam Bahadur",
+      "guestEmail": "Shyam@gmail.com",
+      "packageNumber": 202,
+      "paymentMethod": "cash",
+      "roomType": [
+        "couple"
+      ],
+      "packageType": "holiday",
+      "specialRequests": "candle light seafood dinner",
+      "id": "2"
+    },
+    {
+      "id": "3",
+      "checkInDate": "2023-12-10",
+      "checkOutDate": "2023-12-15",
+      "guestName": "Ruma Sherpa",
+      "guestEmail": "Ruma@yahoo.com",
+      "packageNumber": 303,
+      "paymentMethod": "online",
+      "roomType": [
+        "family"
+      ],
+      "packageType": "luxury"
+    },
+    {
+      "checkInDate": "2024-01-05",
+      "checkOutDate": "2024-01-10",
+      "guestName": "Gita Pradhan",
+      "guestEmail": "Gita@hotmail.com",
+      "packageNumber": 404,
+      "paymentMethod": "cash",
+      "roomType": [
+        "solo",
+        "couple"
+      ],
+      "packageType": "business",
+      "specialRequests": "Bunjee and sky cycle",
+      "id": "4"
+    },
+    {
+      "id": "6",
+      "checkInDate": "2024-03-20",
+      "checkOutDate": "2024-03-25",
+      "guestName": "Bimal sharma",
+      "guestEmail": "bimal@outlook.com",
+      "packageNumber": 606,
+      "paymentMethod": "cash",
+      "roomType": [
+        "couple"
+      ],
+      "packageType": "luxury"
+    },
+    {
+      "checkInDate": "2024-04-01",
+      "checkOutDate": "2024-04-05",
+      "guestName": "Krishna Dahal",
+      "guestEmail": "Krishna@gmail.com",
+      "packageNumber": 707,
+      "paymentMethod": "online",
+      "roomType": [
+        "family"
+      ],
+      "packageType": "business",
+      "specialRequests": "Early wakeup  help",
+      "id": "7"
+    },
+    {
+      "id": "8",
+      "checkInDate": "2024-05-10",
+      "checkOutDate": "2024-05-12",
+      "guestName": "Sudip patak",
+      "guestEmail": "sudip@gmail.com",
+      "packageNumber": 808,
+      "paymentMethod": "cash",
+      "roomType": [
+        "solo"
+      ],
+      "packageType": "holiday"
+    },
+    {
+      "checkInDate": "2025-08-25",
+      "checkOutDate": "2025-08-26",
+      "guestName": "Madan",
+      "guestEmail": "madan@gmail.com",
+      "packageNumber": 2,
+      "paymentMethod": "online",
+      "roomType": [
+        "solo",
+        "couple"
+      ],
+      "packageType": "luxury",
+      "specialRequests": "cake and candle light dinner",
+      "id": "351c"
+    },
+    {
+      "id": "60f2",
+      "checkInDate": "2025-08-28",
+      "checkOutDate": "2025-08-30",
+      "guestName": "Binu man",
+      "guestEmail": "binu@gmail.com",
+      "packageNumber": 3,
+      "paymentMethod": "online",
+      "roomType": [
+        "family"
+      ],
+      "packageType": "holiday"
+    }
+  ]
+}
